@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Nexus — personal intelligence archive">
+<title>Nexus — Personal Intelligence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 23V9l20 14V9M6 9l20 14" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="9" r="3" fill="currentColor"/><circle cx="26" cy="23" r="3" fill="currentColor"/></svg></span><div><strong>Nexus</strong><small>Personal intelligence</small></div></div>
+    <nav id="nav" aria-label="Main navigation">
+      <button data-view="overview" class="nav-button active"><span data-icon="overview"></span><span>Overview</span></button>
+      <button data-view="conversations" class="nav-button"><span data-icon="chat"></span><span>Conversations</span><span class="nav-count" id="nav-count">0</span></button>
+      <button data-view="projects" class="nav-button"><span data-icon="projects"></span><span>Projects & ideas</span></button>
+      <button data-view="assistant" class="nav-button"><span data-icon="sparkles"></span><span>Archive assistant</span></button>
+      <button data-view="settings" class="nav-button"><span data-icon="settings"></span><span>Archive settings</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="connection"><span class="status-dot" id="status-dot"></span><div><strong id="connection-name">Not connected</strong><small id="connection-note">Session-only workspace</small></div></div><button id="connect-side" class="button secondary full">Connect GitHub</button><button id="lock" class="button ghost full hidden">Clear session</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mobile-brand"><span class="brand-mark">N</span><strong>Nexus</strong></div><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><button class="button search-trigger" id="global-search"><span data-icon="search"></span><span>Search archive</span><kbd>Ctrl K</kbd></button><button class="button primary" id="import-top"><span data-icon="plus"></span><span>Import</span></button></header>
+    <section id="view" class="view" aria-live="polite"></section>
+  </main>
+</div>
+<dialog id="dialog"><div id="dialog-content"></div></dialog>
+<div id="toast" role="status" aria-live="polite" class="toast hidden"></div>
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
